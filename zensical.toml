@@ -1,0 +1,214 @@
+# 文書のサイトの設定。docs/ の Markdown を、Zensical で HTML にする。
+# 元は fullstack-lab の docs-site/zensical.toml。fullstack-lab-docs の側では直さない。
+[project]
+site_name = "fullstack-lab の文書"
+site_url = "https://ht-0328.github.io/fullstack-lab-docs/"
+repo_url = "https://github.com/ht-0328/fullstack-lab"
+docs_dir = "docs"
+site_dir = "site"
+# nav:begin（fullstack-lab の docs-site/nav.py が、docs/ のフォルダから作る）
+nav = [
+  "README.md",
+  { "アーキテクチャ" = [
+    "architecture/README.md",
+  ] },
+  { "設計の文書" = [
+    "design/README.md",
+    { "web（BFF と画面）" = [
+      "design/web/README.md",
+      "design/web/authz-decision-call.md",
+      "design/web/callers-and-headers.md",
+      "design/web/current-user.md",
+      "design/web/endpoints.md",
+      "design/web/error-responses.md",
+      "design/web/jwt-verification.md",
+      "design/web/nuxt-bff-client.md",
+      "design/web/password-change.md",
+      "design/web/screen-header.md",
+      "design/web/screen-password-change.md",
+      "design/web/screen-signup.md",
+      "design/web/screen-task-detail.md",
+      "design/web/screen-task-list.md",
+      "design/web/screen-task-new.md",
+      "design/web/signup.md",
+      "design/web/task-complete.md",
+      "design/web/task-detail.md",
+      "design/web/upstream-clients.md",
+    ] },
+    { "api（API）" = [
+      "design/api/README.md",
+      "design/api/callers-and-headers.md",
+      "design/api/due-date-info.md",
+      "design/api/endpoints.md",
+      "design/api/task-completion.md",
+      "design/api/tasks-table.md",
+    ] },
+    { "authz（認可 API）" = [
+      "design/authz/README.md",
+      "design/authz/action-permissions.md",
+      "design/authz/adding-actions-and-roles.md",
+      "design/authz/decision-endpoint.md",
+      "design/authz/decision-order.md",
+      "design/authz/reason-strings.md",
+      "design/authz/settings.md",
+    ] },
+    { "auth（認証 API）" = [
+      "design/auth/README.md",
+      "design/auth/callers-and-headers.md",
+      "design/auth/customer-get.md",
+      "design/auth/customer-signup.md",
+      "design/auth/error-responses.md",
+      "design/auth/health.md",
+      "design/auth/keycloak-admin-token.md",
+      "design/auth/keycloak-connection.md",
+      "design/auth/keycloak-realm-customer.md",
+      "design/auth/password-change.md",
+    ] },
+    { "infra（インフラ）" = [
+      "design/infra/README.md",
+      "design/infra/aws-login.md",
+      "design/infra/ecr-push-role.md",
+      "design/infra/ecr-repositories.md",
+      "design/infra/github-oidc-provider.md",
+      "design/infra/infra-ci.md",
+      "design/infra/push-image-workflow.md",
+      "design/infra/terraform-state-bucket.md",
+      "design/infra/tools-container.md",
+    ] },
+    { "shared（領域をまたぐ仕組み）" = [
+      "design/shared/README.md",
+      "design/shared/check-generated.md",
+      "design/shared/ci.md",
+      "design/shared/client-distribution.md",
+      "design/shared/code-generation.md",
+      "design/shared/compose-services.md",
+      "design/shared/contract-versioning.md",
+      "design/shared/docs-site.md",
+      "design/shared/keycloak-container.md",
+      "design/shared/keycloak-realm-staff.md",
+      "design/shared/nginx-auth-headers.md",
+      "design/shared/nginx-routing.md",
+      "design/shared/oauth2-proxy.md",
+      "design/shared/smoke-test.md",
+      "design/shared/swagger-ui.md",
+      "design/shared/test-scripts.md",
+    ] },
+  ] },
+  { "IF の文書" = [
+    "reference/README.md",
+    { "BFF" = [
+      "reference/bff/README.md",
+      { "エンドポイント" = [
+        { "MeApi" = "reference/bff/Apis/MeApi.md" },
+        { "SignupApi" = "reference/bff/Apis/SignupApi.md" },
+        { "TasksApi" = "reference/bff/Apis/TasksApi.md" },
+      ] },
+      { "モデル" = [
+        "reference/bff/Models/Capabilities.md",
+        "reference/bff/Models/ChangePasswordInput.md",
+        "reference/bff/Models/CreateTaskInput.md",
+        "reference/bff/Models/DueDateInfo.md",
+        "reference/bff/Models/DueDateInfoStatus.md",
+        "reference/bff/Models/MeView.md",
+        "reference/bff/Models/ProblemDetail.md",
+        "reference/bff/Models/SignupInput.md",
+        "reference/bff/Models/SignupResult.md",
+        "reference/bff/Models/TaskDetailView.md",
+        "reference/bff/Models/TaskSummaryView.md",
+        "reference/bff/Models/UserType.md",
+      ] },
+    ] },
+    { "API" = [
+      "reference/api/README.md",
+      { "エンドポイント" = [
+        { "TasksApi" = "reference/api/Apis/TasksApi.md" },
+      ] },
+      { "モデル" = [
+        "reference/api/Models/CreateTaskRequest.md",
+        "reference/api/Models/DueDateInfo.md",
+        "reference/api/Models/ProblemDetail.md",
+        "reference/api/Models/Task.md",
+      ] },
+    ] },
+    { "認可 API" = [
+      "reference/authz/README.md",
+      { "エンドポイント" = [
+        { "DecisionsApi" = "reference/authz/Apis/DecisionsApi.md" },
+      ] },
+      { "モデル" = [
+        "reference/authz/Models/DecisionRequest.md",
+        "reference/authz/Models/DecisionResponse.md",
+        "reference/authz/Models/Resource.md",
+        "reference/authz/Models/Subject.md",
+        "reference/authz/Models/UserType.md",
+      ] },
+    ] },
+    { "認証 API" = [
+      "reference/auth/README.md",
+      { "エンドポイント" = [
+        { "CustomersApi" = "reference/auth/Apis/CustomersApi.md" },
+      ] },
+      { "モデル" = [
+        "reference/auth/Models/ChangePasswordRequest.md",
+        "reference/auth/Models/CustomerAccount.md",
+        "reference/auth/Models/ProblemDetail.md",
+        "reference/auth/Models/RegisterCustomerRequest.md",
+      ] },
+    ] },
+  ] },
+  { "Swagger UI" = "https://ht-0328.github.io/fullstack-lab-docs/swagger/" },
+  { "ADR" = [
+    "adr/README.md",
+    "adr/ADR-0001-nuxt-generates-types-only.md",
+    "adr/ADR-0002-distribute-clients-as-artifacts.md",
+    "adr/ADR-0003-commit-generated-code.md",
+    "adr/ADR-0004-run-aws-tools-in-docker.md",
+    "adr/ADR-0005-infra-tools-container.md",
+    "adr/TEMPLATE.md",
+  ] },
+  { "ロードマップ" = [
+    "roadmap/README.md",
+  ] },
+  { "評価の記録" = [
+    "review/README.md",
+    "review/docs-README.md",
+    "review/docs-adr-ADR-0001-nuxt-generates-types-only.md",
+    "review/docs-adr-ADR-0002-distribute-clients-as-artifacts.md",
+    "review/docs-adr-ADR-0003-commit-generated-code.md",
+    "review/docs-adr-ADR-0004-run-aws-tools-in-docker.md",
+    "review/docs-adr-ADR-0005-infra-tools-container.md",
+    "review/docs-adr-README.md",
+    "review/docs-architecture-README.md",
+    "review/docs-design-README.md",
+    "review/docs-design-api.md",
+    "review/docs-design-auth.md",
+    "review/docs-design-authz.md",
+    "review/docs-design-infra.md",
+    "review/docs-design-shared.md",
+    "review/docs-design-web.md",
+    "review/docs-review-README.md",
+    "review/docs-roadmap-README.md",
+  ] },
+]
+# nav:end
+
+[project.theme]
+language = "ja"
+# フォルダの README.md を、そのフォルダのトップページにする
+features = ["navigation.indexes"]
+
+# mermaid のコードブロックを、図として表示する
+[project.markdown_extensions]
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+
+[project.markdown_extensions.tables]
+
+[project.markdown_extensions.toc]
+permalink = true
+
+# 見出しの id を GitHub と同じ形式にする（日本語を残す）。文書の中の「#見出し」のリンクを、そのまま使うため
+[project.markdown_extensions.toc.slugify]
+object = "pymdownx.slugs.slugify"
+kwds = { case = "lower" }
